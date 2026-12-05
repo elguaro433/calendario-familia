@@ -535,7 +535,7 @@ button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
 
 <div class="toast" id="toast"></div>
 
-<script src="compartido.js?v=1.39"></script>
+<script src="compartido.js?v=1.40"></script>
 <script>
 const TIPOS = CalComun.TIPOS; // en compartido.js
 let FEST_COLOR = '#9b2226';   // días festivos (no se trabaja): granate, para no confundirlo con el rosa de los cumpleaños
@@ -737,32 +737,79 @@ function mensajeWA(ev, edad) {
 }
 // Con la voz de Elibel (su app). Lo que se dice igual desde los dos lados (hijos, sobrinos, niños) reutiliza mensajeWA.
 function mensajeWAElibel(ev, edad) {
+  // v1.40: 3 versiones por parentesco con VAR([...]), como en la app de Emmanuel: cambian cada año (2026 = la primera).
   const n = nombreSaludo(ev.titulo), p = (ev.persona || '').toLowerCase().trim();
   const a = /^(amiga|prima|t[ií]a|cuñada|sobrina|hermana|hija)\b/.test(p) ? 'a' : 'o';
   const redondo = edad != null && edad >= 20 && edad % 10 === 0 ? `¡Felices ${edad}! ` : '';
-  if (ev.tipo === 'aniversario' && /llegada/i.test(ev.titulo))
-    return `Mi amor, ${edad ? `hoy hace ${edad} ${edad === 1 ? 'año' : 'años'}` : 'hoy es el aniversario de'} que llegaste a Andorra 🇦🇩❤️\n\nGracias por ser tan valiente y por abrirnos el camino a los niños y a mí. Todo lo que tenemos aquí empezó ese día. Te amo 😘`;
-  if (ev.tipo === 'aniversario')
-    return `¡Feliz aniversario, mi amor! 💍❤️\n\n${edad ? `¡Ya son ${edad} años juntos! ` : ''}Gracias por cada día a mi lado, por tu amor y por la familia tan bonita que hemos formado. Te amo con todo mi corazón 😘`;
-  if (esEmmanuel(ev) || /^pap[aá]$/.test(p))
-    return `¡Feliz cumpleaños, mi amor! 🎂❤️\n\n${redondo}Gracias por ser el mejor esposo y el mejor papá del mundo. Que hoy sea un día tan especial como tú. Los niños y yo te amamos muchísimo 😘🎉`;
-  if (/^padre de emmanuel/.test(p))
-    return `¡Feliz cumpleaños, querido suegro! 🎂❤️\n\n${redondo}Que Dios te bendiga con mucha salud, amor y alegría. Gracias por tanto cariño. Emmanuel, tus nietos y yo te mandamos besitos y abrazos gigantes 🤗`;
-  if (/^suegra/.test(p))   // en el lado de Emmanuel, «Suegra (madre de Elibel)»: para ella es su mamá
-    return `¡Feliz cumpleaños, mamá! 🎂❤️\n\n${redondo}Gracias por todo tu amor y por todo lo que me has enseñado. Te quiero muchísimo y te llevo siempre en el corazón. Emmanuel y tus nietos te mandan besitos y abrazos gigantes 🤗`;
-  if (/herman[ao] de elibel/.test(p)) {   // sus hermanos («Cuñada (hermana de Elibel)» en el lado de Emmanuel)
-    const h = /hermana de elibel/.test(p);
-    return `¡Feliz cumpleaños, ${h ? 'hermanita' : 'hermano'}! 🎂🥳\n\n${redondo}Te llevo siempre en el corazón. Que la vida te regale mucha salud, amor y felicidad. ¡Te quiero muchísimo! Emmanuel y tus sobrinos te mandan un abrazo enorme 🤗💕`;
+  if (ev.tipo === 'aniversario' && /llegada/i.test(ev.titulo)) {
+    const hace = edad ? `hoy hace ${edad} ${edad === 1 ? 'año' : 'años'}` : 'hoy es el aniversario de';
+    return VAR([
+      `Mi amor, ${hace} que llegaste a Andorra 🇦🇩❤️\n\nGracias por ser tan valiente y por abrirnos el camino a los niños y a mí. Todo lo que tenemos aquí empezó ese día. Te amo 😘`,
+      `Mi amor, ${hace} que llegaste a Andorra 🇦🇩💪\n\nLlegaste solo, con muchos sueños y mucho miedo, y no te rendiste hasta traernos contigo. Los niños y yo estamos muy orgullosos de ti. Te amo con todo mi corazón ❤️`,
+      `Mi vida, ${hace} que empezó nuestra aventura en Andorra 🇦🇩✨\n\nTú fuiste primero y nos preparaste un hogar. Gracias por tu esfuerzo de cada día y por no soltarnos nunca la mano. Te amo 😘`]);
   }
-  if (/^t[ií][ao]\b/.test(p))   // la tía Bety: Elibel también le dice tía
-    return `¡Feliz cumpleaños, ${a === 'a' ? 'tía' : 'tío'} ${n}! 🎂🌸\n\n${redondo}Que Dios te bendiga con mucha salud, amor y alegría. Gracias por tanto cariño; te queremos mucho. Emmanuel, los niños y yo te mandamos un abrazo enorme 🤗`;
+  if (ev.tipo === 'aniversario') {
+    const anios = edad ? `¡Ya son ${edad} años juntos! ` : '';
+    return VAR([
+      `¡Feliz aniversario, mi amor! 💍❤️\n\n${anios}Gracias por cada día a mi lado, por tu amor y por la familia tan bonita que hemos formado. Te amo con todo mi corazón 😘`,
+      `¡Feliz aniversario, mi vida! 💍🌹\n\n${anios}Volvería a decirte que sí mil veces. Gracias por cuidarnos, por hacerme reír y por ser mi compañero en todo. Te amo muchísimo 😘❤️`,
+      `¡Feliz aniversario, mi amor! 💑✨\n\n${anios}Hemos pasado de todo juntos y aquí seguimos, más unidos que nunca. Gracias por la vida tan bonita que hemos construido con nuestros niños. Te amo hoy y siempre ❤️`]);
+  }
+  if (esEmmanuel(ev) || /^pap[aá]$/.test(p))
+    return VAR([
+      `¡Feliz cumpleaños, mi amor! 🎂❤️\n\n${redondo}Gracias por ser el mejor esposo y el mejor papá del mundo. Que hoy sea un día tan especial como tú. Los niños y yo te amamos muchísimo 😘🎉`,
+      `¡Feliz cumpleaños, mi vida! 🥳💙\n\n${redondo}Hoy celebro al hombre que me hace feliz cada día: trabajador, luchador y con un corazón enorme. Que Dios te dé mucha salud para seguir disfrutando juntos. Los niños y yo te amamos 😘`,
+      `¡Feliz cumpleaños, mi amor! 🎉❤️\n\n${redondo}Gracias por cuidarnos tanto y por todo lo que haces por nuestra familia. Hoy te toca a ti que te consintamos. ¡Te amo con todo mi corazón! Emmanuel Alejandro, Emiliano y yo te mandamos un abrazo gigante 🤗😘`]);
+  if (/^padre de emmanuel/.test(p))
+    return VAR([
+      `¡Feliz cumpleaños, querido suegro! 🎂❤️\n\n${redondo}Que Dios te bendiga con mucha salud, amor y alegría. Gracias por tanto cariño. Emmanuel, tus nietos y yo te mandamos besitos y abrazos gigantes 🤗`,
+      `¡Feliz cumpleaños, suegro! 🎉🎂\n\n${redondo}Gracias por haber criado a un hijo tan bueno; mucho de lo que Emmanuel es te lo debe a ti. Te deseamos salud y muchos años más. ¡Tus nietos te mandan besitos! 🤗❤️`,
+      `¡Muy feliz cumpleaños, querido suegro! 🥳🌟\n\n${redondo}Aunque estemos lejos, te tenemos siempre presente. Que hoy lo pases rodeado de cariño. Emmanuel, los niños y yo te queremos mucho y te mandamos un abrazo enorme 🤗`]);
+  if (/^suegra/.test(p))   // en el lado de Emmanuel, «Suegra (madre de Elibel)»: para ella es su mamá
+    return VAR([
+      `¡Feliz cumpleaños, mamá! 🎂❤️\n\n${redondo}Gracias por todo tu amor y por todo lo que me has enseñado. Te quiero muchísimo y te llevo siempre en el corazón. Emmanuel y tus nietos te mandan besitos y abrazos gigantes 🤗`,
+      `¡Feliz cumpleaños, mamita linda! 🌸🎂\n\n${redondo}Todo lo bueno que soy te lo debo a ti. Le pido a Dios que te llene de salud y que pronto podamos abrazarnos fuerte. Te amo con todo mi corazón. Tus nietos te mandan muchos besitos 😘❤️`,
+      `¡Feliz cumpleaños, mi viejita querida! 🥳💐\n\n${redondo}No hay distancia que me quite lo mucho que te quiero. Gracias por ser mi ejemplo de mujer luchadora. Que hoy te consientan muchísimo. Emmanuel, los niños y yo te mandamos un abrazo gigante 🤗❤️`]);
+  if (/herman[ao] de elibel/.test(p)) {   // sus hermanos («Cuñada (hermana de Elibel)» en el lado de Emmanuel)
+    const h = /hermana de elibel/.test(p) ? 'hermanita' : 'hermano', f = h === 'hermanita' ? 'a' : 'o';
+    return VAR([
+      `¡Feliz cumpleaños, ${h}! 🎂🥳\n\n${redondo}Te llevo siempre en el corazón. Que la vida te regale mucha salud, amor y felicidad. ¡Te quiero muchísimo! Emmanuel y tus sobrinos te mandan un abrazo enorme 🤗💕`,
+      `¡Feliz cumpleaños, ${h} querid${f}! 🎉💐\n\n${redondo}Cuántas cosas hemos vivido junt${f}s desde pequeñ${f}s y aquí seguimos, queriéndonos igual. Ojalá pudiera darte el abrazo en persona. ¡Te quiero muchísimo! 🤗❤️`,
+      `¡Feliz cumpleaños, mi ${h}! 🥳🌷\n\n${redondo}Gracias por estar siempre, aunque nos separe un océano. Que este año te traiga salud, paz y muchas alegrías. Tus sobrinos, Emmanuel y yo te mandamos besos y abrazos 😘🤗`]);
+  }
+  if (/^t[ií][ao]\b/.test(p)) {   // la tía Bety (Elibel también le dice tía) y sus tíos (Giovanny)
+    const t = a === 'a' ? 'tía' : 'tío';
+    return VAR([
+      `¡Feliz cumpleaños, ${t} ${n}! 🎂🌸\n\n${redondo}Que Dios te bendiga con mucha salud, amor y alegría. Gracias por tanto cariño; te queremos mucho. Emmanuel, los niños y yo te mandamos un abrazo enorme 🤗`,
+      `¡Feliz cumpleaños, ${t} querid${a}! 🎉💐\n\n${redondo}Que tengas un día precioso rodead${a} de los que más quieres. Te deseamos salud y muchos años más. ¡Un abrazo enorme de Emmanuel, los niños y mío! 🤗`,
+      `¡Muy feliz cumpleaños, ${t} ${n}! 🥳🌷\n\n${redondo}Gracias por tu cariño de siempre. Que la vida te devuelva todo lo bueno que das. Desde Andorra te mandamos besos y abrazos 🤗🇦🇩`]);
+  }
   if (/^herman[ao](?! de)/.test(p) && edad != null && edad < 13)   // cuñadito pequeño (Samuel)
-    return `¡Feliz cumpleaños, ${n}! 🎂🎈\n\n¡${edad} añitos! Que tengas un día precioso, lleno de juegos, risas y sorpresas. ¡Un abrazo muy fuerte de parte de tu hermano Emmanuel, tus sobrinos y mío! 🤗`;
+    return VAR([
+      `¡Feliz cumpleaños, ${n}! 🎂🎈\n\n¡${edad} añitos! Que tengas un día precioso, lleno de juegos, risas y sorpresas. ¡Un abrazo muy fuerte de parte de tu hermano Emmanuel, tus sobrinos y mío! 🤗`,
+      `¡Feliz cumpleaños, ${n}! 🥳🎉\n\n¡${edad} añitos! Qué grande te estás haciendo. Que hoy te llenen de besos, regalos y mucha tarta. ¡Tu hermano Emmanuel, tus sobrinos y yo te queremos muchísimo! 🤗💙`,
+      `¡Feliz cumpleaños, ${n}! 🎈✨\n\n¡${edad} añitos! Te deseamos un año lleno de aventuras y de juegos. ¡Un abrazo gigante desde Andorra de tu hermano Emmanuel, tus sobrinos y mío! 🤗🇦🇩`]);
   if (/^herman[ao](?! de)|^cuñad[ao]\b/.test(p))   // hermanos de Emmanuel y sus parejas (Ana, esposa de Shamir) = cuñados de Elibel
-    return `¡Feliz cumpleaños, cuñad${a}! 🎂🥳\n\n${redondo}Que la vida te regale mucha salud, amor y felicidad. ¡Un abrazo enorme de parte de Emmanuel, los niños y mío! 🤗💕`;
+    return VAR([
+      `¡Feliz cumpleaños, cuñad${a}! 🎂🥳\n\n${redondo}Que la vida te regale mucha salud, amor y felicidad. ¡Un abrazo enorme de parte de Emmanuel, los niños y mío! 🤗💕`,
+      `¡Feliz cumpleaños, ${n}! 🎉💐\n\n${redondo}Gracias por ser parte tan bonita de esta familia. Que este año venga lleno de salud, alegrías y buenos momentos con los tuyos. ¡Un abrazo fuerte de Emmanuel, los niños y mío! 🤗`,
+      `¡Feliz cumpleaños, cuñad${a} querid${a}! 🥳✨\n\n${redondo}Que hoy lo celebres a lo grande. Te deseo todo lo bonito que te mereces. ¡Tus sobrinos, Emmanuel y yo te mandamos besos y abrazos! 😘🤗`]);
   if (/^hijo( menor| mayor)?$|^sobrin|^hij[ao] de|^amig[ao] de /.test(p) || (edad != null && edad < 13))
-    return mensajeWA(ev, edad);
-  return `¡Feliz cumpleaños, ${n}! 🎂🥳\n\n${redondo}Que Dios te bendiga con mucha salud, amor y alegría en este nuevo año. ¡Un abrazo muy fuerte de parte de Emmanuel, los niños y mío! 🤗`;
+    return mensajeWA(ev, edad);   // niños: el mismo mensaje en las dos apps (ya cambia cada año)
+  if (/^amig[ao]$/.test(p))   // amigas de Elibel (Adriana, Eilin…) y amigos de la familia
+    return VAR([
+      `¡Feliz cumpleaños, ${n}! 🎂🥳\n\n${redondo}Que Dios te bendiga con mucha salud, amor y alegría en este nuevo año. ¡Un abrazo muy fuerte de parte de Emmanuel, los niños y mío! 🤗`,
+      `¡Feliz cumpleaños, ${n}! 🎉💖\n\n${redondo}Gracias por tu amistad tan bonita. Que hoy te consientan mucho y que este año se cumpla todo lo que deseas. ¡Te quiero mucho, amig${a}! 🤗✨`,
+      `¡Feliz cumpleaños, querid${a} ${n}! 🥳🌸\n\n${redondo}Te deseo un día precioso junto a los que más quieres y un año lleno de salud, éxitos y alegrías. ¡Que lo celebres a lo grande! Un abrazo enorme 🤗💕`]);
+  if (/^prim[ao]\b/.test(p))   // primos de Emmanuel
+    return VAR([
+      `¡Feliz cumpleaños, ${n}! 🎂🥳\n\n${redondo}Que Dios te bendiga con mucha salud, amor y alegría en este nuevo año. ¡Un abrazo muy fuerte de parte de Emmanuel, los niños y mío! 🤗`,
+      `¡Feliz cumpleaños, prim${a}! 🎉🎂\n\n${redondo}Que tengas un día lleno de alegría junto a tu familia. Te deseamos salud, trabajo y muchos momentos bonitos. ¡Un abrazo enorme desde Andorra! 🤗🇦🇩`,
+      `¡Feliz cumpleaños, ${n}! 🥳✨\n\n${redondo}Que este nuevo año te traiga todo lo que te mereces. Aunque estemos lejos, te tenemos siempre presente. ¡Emmanuel, los niños y yo te mandamos un abrazo fuerte! 🤗`]);
+  return VAR([
+    `¡Feliz cumpleaños, ${n}! 🎂🥳\n\n${redondo}Que Dios te bendiga con mucha salud, amor y alegría en este nuevo año. ¡Un abrazo muy fuerte de parte de Emmanuel, los niños y mío! 🤗`,
+    `¡Feliz cumpleaños, ${n}! 🎉💐\n\n${redondo}Que este nuevo año te traiga salud, paz y muchos momentos felices junto a los tuyos. ¡Un abrazo fuerte de Emmanuel, los niños y mío! 🤗`,
+    `¡Muy feliz cumpleaños, ${n}! 🥳✨\n\n${redondo}Te deseo un día precioso y un año lleno de bendiciones. ¡Que lo pases genial! Un abrazo enorme de toda la familia 🤗`]);
 }
 const mensajeAuto = (ev, edad) => ES_ELIBEL ? mensajeWAElibel(ev, edad) : mensajeWA(ev, edad);
 function felicitar(id) {
@@ -1241,7 +1288,7 @@ function importJSON(input) {
 // "eventos" (un mapa id → evento). Cada cambio solo toca SU evento (eventos.<id>), así que si
 // dos personas guardan a la vez se conservan los dos cambios. Sin inicio de sesión con Google:
 // el <id> sale de la clave familiar (la misma que en la app de finanzas) y sin él no se lee nada.
-const APP_VERSION = '1.39';
+const APP_VERSION = '1.40';
 const FAM_LS = 'familiadiaz_fam';
 let FAM = null;
 try { FAM = localStorage.getItem(FAM_LS); } catch (e) {}

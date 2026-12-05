@@ -1,7 +1,7 @@
 # Calendario Familia Díaz González — notas para seguir trabajando
 
 Lee primero `README.md` (arquitectura, datos, colores, tareas habituales).
-Estado al 05/12/2026: **v1.39**, 58 eventos (41 cumpleaños, 38 con WhatsApp; 4 aniversarios, 2 recuerdos, 9 días de esquí, 2 recordatorios de la Ford).
+Estado al 05/12/2026: **v1.40**, 58 eventos (41 cumpleaños, 38 con WhatsApp; 4 aniversarios, 2 recuerdos, 9 días de esquí, 2 recordatorios de la Ford).
 
 ## ⚠️ Lo primero: hay DOS calendarios con DOS perfiles
 
@@ -76,6 +76,8 @@ Eliette/Mathias → Shamir, Antonella → Rosana, Joaquín → su mamá Marí Ca
 
 - Revisión de la app de Elibel (05/12): ve 54 eventos y 39 cumpleaños (no ve los 4 `privado`). Revisados uno por uno parentesco → mensaje con su voz, número de WhatsApp (todos los guardados valen para `waNumero`) y nombre de saludo: todo correcto. Sin WhatsApp: Sofía, Maita, Samuel. Sin año: 25 de los 39.
 - Los recuerdos de mamá Eunice (madre de Emmanuel) salen en la app de Elibel con el título «…mamá Eunice» (escrito desde el lado de Emmanuel): no tienen botón de felicitar.
+
+- v1.40 (05/12): los mensajes de la app de Elibel (`mensajeWAElibel`) también tienen 3 versiones por parentesco con `VAR([...])` y cambian cada año (2026 = la de siempre): Emmanuel, aniversarios (boda y su llegada), suegro, mamá, hermanita, tíos, cuñados, cuñadito pequeño, amigas, primos y el resto. Ramas nuevas: `amig[ao]` (sus amigas, con voz propia) y `prim[ao]`. Los niños siguen usando `mensajeWA`. Probado con node (126 mensajes 2026-2028, sin `undefined`); sin probar en el móvil.
 
 ## Pendiente
 - Araceli (05/12, solo en la app de Elibel, aviso 0 días) no tiene «¿De quién?». Adriana dice solo «Amiga»: preguntar si es amiga de Elibel.
