@@ -1,7 +1,7 @@
 # Calendario Familia Díaz González — notas para seguir trabajando
 
 Lee primero `README.md` (arquitectura, datos, colores, tareas habituales).
-Estado al 05/12/2026: **v1.44**, 58 eventos (41 cumpleaños, 38 con WhatsApp; 4 aniversarios, 2 recuerdos, 9 días de esquí, 2 recordatorios de la Ford).
+Estado al 05/12/2026: **v1.45**, 58 eventos (41 cumpleaños, 38 con WhatsApp; 4 aniversarios, 2 recuerdos, 9 días de esquí, 2 recordatorios de la Ford).
 
 ## ⚠️ Lo primero: hay DOS calendarios con DOS perfiles
 
@@ -13,7 +13,7 @@ Cada una habla con la voz de su dueño y felicita a su pareja en sus días.
 | Enlace | `…/calendario-familia/` | `…/calendario-familia/elibel.html` |
 | Perfil | `calendario_yo` vacío o `'emmanuel'` | `localStorage.calendario_yo = 'elibel'` (fijo en su móvil) |
 | Manifiesto | `manifest.json` | `manifest-elibel.json` (start `index.html?yo=elibel`) |
-| Cabecera | «Calendario Díaz González» | «Calendario de Elibel» |
+| Cabecera | «Calendario de Emmanuel» | «Calendario de Elibel» |
 | Mensajes | `mensajeWA()` (voz de Emmanuel) | `mensajeWAElibel()` (voz de Elibel) |
 | Días de pareja | clave `elibel` de `celebraciones()` → `MENSAJES_ELIBEL` (Amor, Mujer, Flores, Madre AD/VE, Enfermera, Virgen del Carmen) | clave `emmanuel` → `MENSAJES_EMMANUEL` (Amor, Día del Padre AD/VE, Día del Hombre) |
 | Aniversarios y su llegada a Andorra | a Elibel | a Emmanuel |
@@ -84,6 +84,7 @@ Eliette/Mathias → Shamir, Antonella → Rosana, Joaquín → su mamá Marí Ca
 - v1.42 (05/12): Ajustes → «Versión de la app»: dice la versión que tienes y botón «🔄 Buscar actualización» (`buscarActualizacion()`): compara con la publicada; si hay una nueva, el botón pasa a «⬇️ Actualizar a vX» (`actualizarAhora()`: `serviceWorker.update()` + recargar); sin red avisa. Probado con node (al día / nueva / sin red); sin probar en el móvil. También en la 1.42: título de la cabecera nítido (en el iPhone de Elibel se veía borroso y con doble espacio «Calendario  de Elibel»): `<span class="hdr-tit">`, 17 px y 800 en el móvil, sombra suave y cabecera algo más oscura.
 
 - v1.43 (05/12): la cabecera seguía borrosa en los dos iPhone con la 1.42. Cambios: alto EXACTO en el móvil (`height: calc(52px + env(safe-area-inset-top))`, antes `min-height` + texto → posible medio píxel en la capa pegajosa), sin `text-shadow` ni `box-shadow`, fondo liso `--hdr1` y `line-height: 24px`. Sin poder comprobarlo en un iPhone: si sigue borrosa, probar quitar `position: sticky` en el móvil.
+- v1.45 (05/12): Emmanuel vio que al arrastrar hacia abajo el nombre se ve bien: la sombra la pone el iPhone en la zona de la hora. El título baja 12 px (`padding-top: calc(env(safe-area-inset-top) + 12px)`, alto 64 px + zona). Cabecera de su app: «Calendario de Emmanuel» (antes «Díaz González»). Sin comprobar en el iPhone.
 - v1.44 (05/12): en un vídeo del iPhone de Elibel (con la 1.43) solo la cabecera salía con halo (el resto nítido) → la capa `position: sticky` era la culpable. En el móvil la cabecera ya no va pegada (`position: relative`); solo queda fijo el color detrás de la hora (`body::before`, alto `env(safe-area-inset-top)`). Sin comprobar aún en el iPhone.
 - v1.43 también: Ajustes más corto: «Qué mostrar» arriba y Apariencia + Estilo + Color de cada tipo dentro de un plegable «🎨 Colores y apariencia». En la app de Elibel no sale «Copias de seguridad» (`aj-copias`). Ajustes → «Restaurar» reemplaza TODOS los eventos de la nube (los de las dos apps) con `cloudReplaceAll`.
 
