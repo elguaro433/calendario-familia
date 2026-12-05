@@ -88,9 +88,9 @@ Eliette/Mathias → Shamir, Antonella → Rosana, Joaquín → su mamá Marí Ca
 - v1.43 también: Ajustes más corto: «Qué mostrar» arriba y Apariencia + Estilo + Color de cada tipo dentro de un plegable «🎨 Colores y apariencia». En la app de Elibel no sale «Copias de seguridad» (`aj-copias`). Ajustes → «Restaurar» reemplaza TODOS los eventos de la nube (los de las dos apps) con `cloudReplaceAll`.
 
 ## Pendiente
-- Araceli (05/12, solo en la app de Elibel, aviso 0 días) no tiene «¿De quién?». Adriana dice solo «Amiga»: preguntar si es amiga de Elibel.
+- Respuestas de Elibel (05/12) ya cargadas: Araceli y Adriana = «Amiga» (sus amigas; NO «Amiga de …», que el código trata como amigo de un niño), aviso el mismo día. Años: Elida 1975, Ecleidis 1993, Sofía 2013, Eliette 2025, Thiago 2020. Maita = abuela de Emmanuel (madre del padrastro). No quiere ocultarle nada a Emmanuel. Copia de antes: `..\calendario_copias_pcntes_respuestas_elibel_20261205.json`.
 
-- WhatsApp sin número: Sofía (hija de Ecleidis, no está en los contactos de ninguno), Maita, Samuel (hermano; se puede poner el del papá si él dice).
-- Año de nacimiento: falta en 22 cumpleaños. El usuario los pasa en fotos de documentos: usar solo la fecha de nacimiento.
+- WhatsApp sin número: Sofía (hija de Ecleidis; Elibel dice que sí tiene: pedirle el número), Maita, Samuel (hermano; se puede poner el del papá si él dice).
+- Año de nacimiento: falta en 17 cumpleaños. El usuario los pasa en fotos de documentos: usar solo la fecha de nacimiento.
 - Sin probar en iPhone real: los dos calendarios suscritos y la instalación de la app de Elibel.
 - Ideas: preparar la versión para la App Store como en Mi Música (separar lo personal, festivos por país, inglés, avisos y Contactos nativos).
