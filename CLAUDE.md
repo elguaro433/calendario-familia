@@ -1,7 +1,7 @@
 # Calendario Familia Díaz González — notas para seguir trabajando
 
 Lee primero `README.md` (arquitectura, datos, colores, tareas habituales).
-Estado al 05/12/2026: **v1.41**, 58 eventos (41 cumpleaños, 38 con WhatsApp; 4 aniversarios, 2 recuerdos, 9 días de esquí, 2 recordatorios de la Ford).
+Estado al 05/12/2026: **v1.42**, 58 eventos (41 cumpleaños, 38 con WhatsApp; 4 aniversarios, 2 recuerdos, 9 días de esquí, 2 recordatorios de la Ford).
 
 ## ⚠️ Lo primero: hay DOS calendarios con DOS perfiles
 
@@ -80,6 +80,8 @@ Eliette/Mathias → Shamir, Antonella → Rosana, Joaquín → su mamá Marí Ca
 - v1.40 (05/12): los mensajes de la app de Elibel (`mensajeWAElibel`) también tienen 3 versiones por parentesco con `VAR([...])` y cambian cada año (2026 = la de siempre): Emmanuel, aniversarios (boda y su llegada), suegro, mamá, hermanita, tíos, cuñados, cuñadito pequeño, amigas, primos y el resto. Ramas nuevas: `amig[ao]` (sus amigas, con voz propia) y `prim[ao]`. Los niños siguen usando `mensajeWA`. Probado con node (126 mensajes 2026-2028, sin `undefined`); sin probar en el móvil.
 
 - v1.41 (05/12): en la app de Elibel salía «💌 Enviar a Elibel su calendario» porque `.btn.aj-ancho { display: flex }` ganaba al atributo `hidden`. Añadido `.btn[hidden] { display: none; }`. Visto en su iPhone (05/12): la app ya le funciona (54 fechas, 39 cumpleaños, 36 con WhatsApp).
+
+- v1.42 (05/12): Ajustes → «Versión de la app»: dice la versión que tienes y botón «🔄 Buscar actualización» (`buscarActualizacion()`): compara con la publicada; si hay una nueva, el botón pasa a «⬇️ Actualizar a vX» (`actualizarAhora()`: `serviceWorker.update()` + recargar); sin red avisa. Probado con node (al día / nueva / sin red); sin probar en el móvil.
 
 ## Pendiente
 - Araceli (05/12, solo en la app de Elibel, aviso 0 días) no tiene «¿De quién?». Adriana dice solo «Amiga»: preguntar si es amiga de Elibel.
