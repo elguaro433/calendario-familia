@@ -1,7 +1,7 @@
 # Calendario Familia Díaz González — notas para seguir trabajando
 
 Lee primero `README.md` (arquitectura, datos, colores, tareas habituales).
-Estado al 05/12/2026: **v1.42**, 58 eventos (41 cumpleaños, 38 con WhatsApp; 4 aniversarios, 2 recuerdos, 9 días de esquí, 2 recordatorios de la Ford).
+Estado al 05/12/2026: **v1.43**, 58 eventos (41 cumpleaños, 38 con WhatsApp; 4 aniversarios, 2 recuerdos, 9 días de esquí, 2 recordatorios de la Ford).
 
 ## ⚠️ Lo primero: hay DOS calendarios con DOS perfiles
 
@@ -82,6 +82,9 @@ Eliette/Mathias → Shamir, Antonella → Rosana, Joaquín → su mamá Marí Ca
 - v1.41 (05/12): en la app de Elibel salía «💌 Enviar a Elibel su calendario» porque `.btn.aj-ancho { display: flex }` ganaba al atributo `hidden`. Añadido `.btn[hidden] { display: none; }`. Visto en su iPhone (05/12): la app ya le funciona (54 fechas, 39 cumpleaños, 36 con WhatsApp).
 
 - v1.42 (05/12): Ajustes → «Versión de la app»: dice la versión que tienes y botón «🔄 Buscar actualización» (`buscarActualizacion()`): compara con la publicada; si hay una nueva, el botón pasa a «⬇️ Actualizar a vX» (`actualizarAhora()`: `serviceWorker.update()` + recargar); sin red avisa. Probado con node (al día / nueva / sin red); sin probar en el móvil. También en la 1.42: título de la cabecera nítido (en el iPhone de Elibel se veía borroso y con doble espacio «Calendario  de Elibel»): `<span class="hdr-tit">`, 17 px y 800 en el móvil, sombra suave y cabecera algo más oscura.
+
+- v1.43 (05/12): la cabecera seguía borrosa en los dos iPhone con la 1.42. Cambios: alto EXACTO en el móvil (`height: calc(52px + env(safe-area-inset-top))`, antes `min-height` + texto → posible medio píxel en la capa pegajosa), sin `text-shadow` ni `box-shadow`, fondo liso `--hdr1` y `line-height: 24px`. Sin poder comprobarlo en un iPhone: si sigue borrosa, probar quitar `position: sticky` en el móvil.
+- Ajustes → «Restaurar» reemplaza TODOS los eventos de la nube (los de las dos apps) con `cloudReplaceAll`.
 
 ## Pendiente
 - Araceli (05/12, solo en la app de Elibel, aviso 0 días) no tiene «¿De quién?». Adriana dice solo «Amiga»: preguntar si es amiga de Elibel.
