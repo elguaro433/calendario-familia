@@ -1,7 +1,7 @@
 # Calendario Familia Díaz González — notas para seguir trabajando
 
 Lee primero `README.md` (arquitectura, datos, colores, tareas habituales).
-Estado al 11/10/2026: **v1.35**, 44 fechas (38 cumpleaños, 35 con WhatsApp).
+Estado al 05/12/2026: **v1.39**, 58 eventos (45 cumpleaños, 41 con WhatsApp; 4 aniversarios, 2 recuerdos, 9 días de esquí, 2 recordatorios de la Ford).
 
 ## ⚠️ Lo primero: hay DOS calendarios con DOS perfiles
 
@@ -71,7 +71,11 @@ Eliette/Mathias → Shamir, Antonella → Rosana, Joaquín → su mamá Marí Ca
 
 - v1.39 (24/11): al pulsar WhatsApp se guarda `felicitado.<emmanuel|elibel>` = fecha; el botón pasa a ✓ y el formulario dice «Ya lo felicitaste el…» (vale 300 días). `mensajeWA()` tiene 3 versiones por parentesco con `VAR([...])`: cambia cada año (2026 = la primera). Mensajes propios nuevos (24/11) para Ruben, Emiliano, Shamir, Ricardo Paez y Xavier, que ya se felicitaron en 2026.
 
+- Revisión 05/12: desde el 24/11 solo hay un evento nuevo, Adriana (29/11, «Amiga», puesto y felicitado por Elibel). Tenía «año conocido» con año 2026 (le saldría 0 años): quitado. Esquí 04/02 con `anioConocido` igualado a los demás. Copia de antes: `..\calendario_copias_pcntes_revision_20261205.json` (solo PC).
+- Los cumpleaños creados desde la app sin año guardan el año en curso (Giovanny 2026, Araceli 2026, Adriana 2026) con `anioConocido: false`; los antiguos usan 2000. Las dos formas valen.
+
 ## Pendiente
+- Araceli (05/12, solo en la app de Elibel, aviso 0 días) no tiene «¿De quién?». Adriana dice solo «Amiga»: preguntar si es amiga de Elibel.
 
 - WhatsApp sin número: Sofía (hija de Ecleidis, no está en los contactos de ninguno), Maita, Samuel (hermano; se puede poner el del papá si él dice).
 - Año de nacimiento: falta en 22 cumpleaños. El usuario los pasa en fotos de documentos: usar solo la fecha de nacimiento.
