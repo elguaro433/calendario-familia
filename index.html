@@ -85,6 +85,9 @@ button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
 }
 .hdr-logo { font-size: 16px; font-weight: 700; letter-spacing: -.3px; color: #fff; }
 .hdr-logo em { color: color-mix(in srgb, var(--pink) 22%, #fff); font-style: normal; }
+/* v1.42: título nítido (en el iPhone se veía borroso: blanco fino sobre lavanda claro) */
+.hdr-tit { white-space: nowrap; -webkit-font-smoothing: antialiased; text-shadow: 0 1px 2px rgba(0,0,0,.28); }
+.hdr-tit em { color: #fff; font-weight: 800; }
 .hdr-actions { display: flex; align-items: center; gap: 8px; }
 .hdr-btn {
   background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
@@ -310,7 +313,8 @@ button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
   .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .side { display: none; }
   .hdr { padding: calc(6px + env(safe-area-inset-top)) 16px 6px; min-height: 52px; }
-  .hdr-logo { font-size: 15px; }
+  .hdr-logo { font-size: 17px; font-weight: 800; }
+  .hdr { background: linear-gradient(135deg, var(--hdr1) 0%, color-mix(in srgb, var(--hdr2) 55%, var(--hdr1)) 100%); }
   .hdr-btn { display: none; }
   .hdr-more { display: flex; font-size: 18px; padding: 4px 10px; }
   .sync-status { font-size: 0; width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor; }
@@ -360,7 +364,7 @@ button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
 <body>
 <div class="app">
   <header class="hdr">
-    <div class="hdr-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.5" cy="14.5" r="1.2" fill="currentColor"/><circle cx="12" cy="14.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="14.5" r="1.2" fill="currentColor"/></svg> Calendario <em>Díaz González</em></div>
+    <div class="hdr-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.5" cy="14.5" r="1.2" fill="currentColor"/><circle cx="12" cy="14.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="14.5" r="1.2" fill="currentColor"/></svg><span class="hdr-tit">Calendario <em>Díaz González</em></span></div>
     <div class="hdr-actions">
       <span class="sync-status" id="sync-status">🔄 Conectando…</span>
       <button class="hdr-btn" onclick="openAjustes()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> Ajustes</button>

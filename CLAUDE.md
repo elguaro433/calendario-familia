@@ -81,7 +81,7 @@ Eliette/Mathias → Shamir, Antonella → Rosana, Joaquín → su mamá Marí Ca
 
 - v1.41 (05/12): en la app de Elibel salía «💌 Enviar a Elibel su calendario» porque `.btn.aj-ancho { display: flex }` ganaba al atributo `hidden`. Añadido `.btn[hidden] { display: none; }`. Visto en su iPhone (05/12): la app ya le funciona (54 fechas, 39 cumpleaños, 36 con WhatsApp).
 
-- v1.42 (05/12): Ajustes → «Versión de la app»: dice la versión que tienes y botón «🔄 Buscar actualización» (`buscarActualizacion()`): compara con la publicada; si hay una nueva, el botón pasa a «⬇️ Actualizar a vX» (`actualizarAhora()`: `serviceWorker.update()` + recargar); sin red avisa. Probado con node (al día / nueva / sin red); sin probar en el móvil.
+- v1.42 (05/12): Ajustes → «Versión de la app»: dice la versión que tienes y botón «🔄 Buscar actualización» (`buscarActualizacion()`): compara con la publicada; si hay una nueva, el botón pasa a «⬇️ Actualizar a vX» (`actualizarAhora()`: `serviceWorker.update()` + recargar); sin red avisa. Probado con node (al día / nueva / sin red); sin probar en el móvil. También en la 1.42: título de la cabecera nítido (en el iPhone de Elibel se veía borroso y con doble espacio «Calendario  de Elibel»): `<span class="hdr-tit">`, 17 px y 800 en el móvil, sombra suave y cabecera algo más oscura.
 
 ## Pendiente
 - Araceli (05/12, solo en la app de Elibel, aviso 0 días) no tiene «¿De quién?». Adriana dice solo «Amiga»: preguntar si es amiga de Elibel.
