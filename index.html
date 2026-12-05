@@ -498,20 +498,23 @@ button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
     <div class="sheet-h"><h3>Ajustes</h3><button class="x" onclick="closeOv('ov-aj')">✕</button></div>
     <div class="sheet-b">
       <div class="aj-quien" id="aj-quien"></div>
-      <div class="fld"><label>Apariencia</label>
-        <div class="seg" id="seg-tema">
-          <button type="button" data-t="light" onclick="setApariencia('light')">☀️ Claro</button>
-          <button type="button" data-t="dark" onclick="setApariencia('dark')">🌙 Oscuro</button>
-          <button type="button" data-t="auto" onclick="setApariencia('auto')">Automático</button>
-        </div>
-      </div>
-      <div class="fld"><label>🎨 Estilo de la app</label><div class="temas" id="temas"></div></div>
       <div class="fld"><label>Qué mostrar en el calendario</label><div id="filtros"></div></div>
+      <!-- v1.43: apariencia, estilo y colores juntos y plegados (Ajustes más corto) -->
       <details class="aj-det">
-        <summary>Colores de cada tipo de evento</summary>
-        <div class="colores" id="colores"></div>
-        <button class="btn small" onclick="resetColores()">↺ Volver a los colores originales</button>
-        <p class="hint" style="margin:8px 0 0">Los colores se guardan en este teléfono: cada uno puede tener los suyos.</p>
+        <summary>🎨 Colores y apariencia</summary>
+        <div class="fld" style="margin-top:12px"><label>Apariencia</label>
+          <div class="seg" id="seg-tema">
+            <button type="button" data-t="light" onclick="setApariencia('light')">☀️ Claro</button>
+            <button type="button" data-t="dark" onclick="setApariencia('dark')">🌙 Oscuro</button>
+            <button type="button" data-t="auto" onclick="setApariencia('auto')">Automático</button>
+          </div>
+        </div>
+        <div class="fld"><label>Estilo de la app</label><div class="temas" id="temas"></div></div>
+        <div class="fld"><label>Color de cada tipo de evento</label>
+          <div class="colores" id="colores"></div>
+          <button class="btn small" onclick="resetColores()">↺ Volver a los colores originales</button>
+          <p class="hint" style="margin:8px 0 0">Los colores se guardan en este teléfono: cada uno puede tener los suyos.</p>
+        </div>
       </details>
       <!-- Avisos Web Push: ocultos mientras no haya secreto VAPID_PRIVATE en GitHub (el usuario decidió no ponerlo). Quitar «hidden» para activarlos. -->
       <div class="fld" hidden><label>🔔 Avisos en este móvil</label>
@@ -526,7 +529,7 @@ button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
         <p class="hint" style="margin:6px 0 10px">Se actualiza una vez al día y te avisa con las alarmas del iPhone, aunque no abras la app.</p>
         <button class="btn aj-ancho" id="btn-enlace-elibel" onclick="enviarEnlaceElibel()">💌 Enviar a Elibel su calendario</button>
       </div>
-      <div class="fld"><label>Copias de seguridad</label>
+      <div class="fld" id="aj-copias"><label>Copias de seguridad</label>
         <p class="hint" style="margin:0 0 8px">Cada día se guarda una copia automática de las fechas (sin teléfonos ni mensajes). Esta descarga lo guarda todo.</p>
         <div class="btns" style="margin-top:0">
           <button class="btn" onclick="exportJSON()">💾 Descargar</button>
@@ -1172,6 +1175,8 @@ function pintarAjustes() {
   const pref = store.get('calendario_dg_tema') || 'light';
   document.querySelectorAll('#seg-tema button').forEach(b => b.classList.toggle('sel', b.dataset.t === pref));
   document.getElementById('btn-enlace-elibel').hidden = ES_ELIBEL;
+  // v1.43: en la app de Elibel, sin copias: «Restaurar» reemplaza los cumpleaños de los DOS (ya hay copia automática diaria)
+  document.getElementById('aj-copias').hidden = ES_ELIBEL;
   document.getElementById('aj-version').textContent = `Tienes la versión v${APP_VERSION}.`;
   const b = document.getElementById('btn-buscar-upd');
   b.textContent = '🔄 Buscar actualización'; b.onclick = buscarActualizacion; b.disabled = false;
