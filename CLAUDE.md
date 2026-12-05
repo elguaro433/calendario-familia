@@ -1,7 +1,7 @@
 # Calendario Familia Díaz González — notas para seguir trabajando
 
 Lee primero `README.md` (arquitectura, datos, colores, tareas habituales).
-Estado al 05/12/2026: **v1.39**, 58 eventos (45 cumpleaños, 41 con WhatsApp; 4 aniversarios, 2 recuerdos, 9 días de esquí, 2 recordatorios de la Ford).
+Estado al 05/12/2026: **v1.39**, 58 eventos (41 cumpleaños, 38 con WhatsApp; 4 aniversarios, 2 recuerdos, 9 días de esquí, 2 recordatorios de la Ford).
 
 ## ⚠️ Lo primero: hay DOS calendarios con DOS perfiles
 
