@@ -95,3 +95,4 @@ Eliette/Mathias → Shamir, Antonella → Rosana, Joaquín → su mamá Marí Ca
 - Año de nacimiento: falta en 17 cumpleaños. El usuario los pasa en fotos de documentos: usar solo la fecha de nacimiento.
 - Sin probar en iPhone real: los dos calendarios suscritos y la instalación de la app de Elibel.
 - Ideas: preparar la versión para la App Store como en Mi Música (separar lo personal, festivos por país, inglés, avisos y Contactos nativos).
+- v1.47 (13/12/2026): «Restaurar» conserva `telefono` y `mensaje` de los eventos actuales cuando la copia no los trae (la de GitHub va sin ellos). Buscador en Cumples (nombre, «¿De quién?», notas; sin tildes). Botón «📋 Copiar mensaje» en la ficha (`copiarMensaje`). Año del pie automático. `sw.js` (caché -4) guarda también compartido.js, elibel.html, manifest-elibel.json e icon-32 para abrir sin internet.
