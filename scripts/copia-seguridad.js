@@ -29,6 +29,7 @@ const campos = f => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, val
   const doc = await res.json();
   // Sin los números de WhatsApp ni los mensajes propios: este repositorio es público y la copia se ve en GitHub
   const events = Object.values(campos(doc.fields || {}).eventos || {})
+    .filter(e => !e.privado)   // v1.48: lo marcado «Solo en mi app» no se publica (citas, médico, banco…)
     .map(({ telefono, mensaje, ...resto }) => resto)
     .sort((a, b) => String(a.id).localeCompare(String(b.id)));
 
@@ -36,7 +37,7 @@ const campos = f => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, val
   // el robot por inactividad (60 días)
   const d = new Date();
   d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
-  const copia = { semana: d.toISOString().slice(0, 10), events };
+  const copia = { semana: d.toISOString().slice(0, 10), sinPrivados: true, events };
 
   // Mismo formato que "Descargar copia de seguridad" → se puede restaurar desde la app
   fs.mkdirSync(path.join(RAIZ, 'backup'), { recursive: true });

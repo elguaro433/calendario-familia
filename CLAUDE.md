@@ -48,7 +48,7 @@ Eliette/Mathias → Shamir, Antonella → Rosana, Joaquín → su mamá Marí Ca
 - **Clave familiar (25/10/2026, v1.37):** `<id>` sale de la clave familiar (igual que en la app de finanzas; ver su CLAUDE.md). Está solo en el PC: `Proyectos\Familia\.clave_familiar_id`. La colección vieja `appdata` está cerrada. Los robots leen con el secreto de GitHub **`FAM_ID`** (lo pone Emmanuel).
 - Escribir en la nube solo con PATCH + `updateMask` por evento, desde un `.py` con `PYTHONIOENCODING=utf-8`. Nunca una máscara vacía; volver a leer el total después.
 - Campos del evento: `id, tipo, titulo, fecha, hora, repite, aviso (número), anioConocido, persona, notas, telefono, mensaje, privado, soloElibel`.
-- La copia pública (`backup/eventos.json`, repo público) va **sin** `telefono` ni `mensaje`.
+- La copia pública (`backup/eventos.json` y los dos `.ics`, repo público) va **sin** `telefono`, `mensaje` ni los eventos `privado` (v1.48, 02/01/2027). Los `privado` solo quedan en la nube y en la copia semanal del PC (`copias_nube`). Al restaurar la copia pública (`sinPrivados`), la app conserva los `privado` que ya haya.
 - Probar en local con `python -m http.server 8765` (Chrome a 393 px) y probar **las dos apps** (`?yo=elibel`).
 - El usuario escribe por voz: confirmar nombres dudosos. Respuestas cortas y en español.
 - Colores: todo sale de `--tint`, `--hdr1`, `--hdr2`, `--pink`, `--pink2` y `COL_BASE`; se guardan por dispositivo.

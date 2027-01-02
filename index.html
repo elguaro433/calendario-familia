@@ -538,7 +538,7 @@ button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
         <button class="btn aj-ancho" id="btn-enlace-elibel" onclick="enviarEnlaceElibel()">💌 Enviar a Elibel su calendario</button>
       </div>
       <div class="fld" id="aj-copias"><label>Copias de seguridad</label>
-        <p class="hint" style="margin:0 0 8px">Cada día se guarda una copia automática de las fechas (sin teléfonos ni mensajes). Esta descarga lo guarda todo.</p>
+        <p class="hint" style="margin:0 0 8px">Cada día se guarda una copia automática de las fechas (sin teléfonos, mensajes ni lo de «Solo en mi app»). Esta descarga lo guarda todo.</p>
         <div class="btns" style="margin-top:0">
           <button class="btn" onclick="exportJSON()">💾 Descargar</button>
           <button class="btn" onclick="document.getElementById('imp-file').click()">📂 Restaurar</button>
@@ -557,7 +557,7 @@ button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
 
 <div class="toast" id="toast"></div>
 
-<script src="compartido.js?v=1.47"></script>
+<script src="compartido.js?v=1.48"></script>
 <script>
 const TIPOS = CalComun.TIPOS; // en compartido.js
 let FEST_COLOR = '#9b2226';   // días festivos (no se trabaja): granate, para no confundirlo con el rosa de los cumpleaños
@@ -1323,6 +1323,8 @@ function importJSON(input) {
       d.events.forEach(e => { const a = ahora[e.id]; if (!a) return;
         if (!e.telefono && a.telefono) e.telefono = a.telefono;
         if (!e.mensaje && a.mensaje) e.mensaje = a.mensaje; });
+      // v1.48: la copia de GitHub tampoco trae lo de «Solo en mi app»: al restaurarla se conserva lo que ya hay
+      if (d.sinPrivados) { const ids = new Set(d.events.map(e => e.id)); EVENTS.forEach(e => { if (e.privado && !ids.has(e.id)) d.events.push(e); }); }
       cloudReplaceAll(d.events).then(() => toast('Copia restaurada ✓')).catch(cloudError);
       closeOv('ov-aj');
     } catch (e) { toast('Ese archivo no es una copia válida'); }
@@ -1336,7 +1338,7 @@ function importJSON(input) {
 // "eventos" (un mapa id → evento). Cada cambio solo toca SU evento (eventos.<id>), así que si
 // dos personas guardan a la vez se conservan los dos cambios. Sin inicio de sesión con Google:
 // el <id> sale de la clave familiar (la misma que en la app de finanzas) y sin él no se lee nada.
-const APP_VERSION = '1.47';
+const APP_VERSION = '1.48';
 const FAM_LS = 'familiadiaz_fam';
 let FAM = null;
 try { FAM = localStorage.getItem(FAM_LS); } catch (e) {}
